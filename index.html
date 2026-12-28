@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+
+<!-- =====================================================
+     YOUR LINKS: change only the text between the quotes.
+     Leave a social link empty ("") to hide its icon.
+     ===================================================== -->
+<script>
+  const LINKS = {
+    // Google Apps Script URL that receives the leads (see google-sheet/Code.gs)
+    leads:     "https://script.google.com/macros/s/AKfycbzXbTWPnB8OEpBuTYA6keZgHkbPj1KqHhZupnr5k1SQh_YA8RBdoNKHJEjDDdHTrVJt/exec",
+    // Shown after the form to people who choose the free community
+    discord:   "https://discord.gg/wqD4DeNMz",
+    // WhatsApp group for the free community. With both links, visitors choose one or both.
+    whatsappGroup: "https://chat.whatsapp.com/LlUmCM4Os9X6uCgymUYaDr",
+    // Your WhatsApp number, digits only, e.g. "212612345678". Adds a WhatsApp button for academy requests.
+    whatsapp:  "",
+    tiktok:    "",
+    instagram: "",
+    youtube:   ""
+  };
+</script>
+<!-- ================= END OF YOUR LINKS ================= -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipHub</title>
+<meta name="description" content="أكبر مجتمع Clipping فالمغرب">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preload" href="fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url(fonts/plex-arabic-400.woff2) format("woff2"); unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; font-display: swap; src: url(fonts/plex-arabic-700.woff2) format("woff2"); unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url(fonts/plex-latin-400.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; font-display: swap; src: url(fonts/plex-latin-700.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F; }
+
+:root { --red: #F5142D; --green: #18A33A; }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main { isolation: isolate; background: #000; }
+
+#home {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#gate { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; }
+
+/* logo.webp is logo.png without its empty margins and black background, for speed. */
+.logo { width: min(66vw, 400px, 46vh); height: auto; }
+
+h1 {
+  margin-top: clamp(14px, 4.5vh, 48px);
+  max-width: 10.5em;
+  font-size: clamp(1.75rem, min(10vw, 9vh), 5.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+#home p {
+  margin-top: clamp(6px, 2vh, 20px);
+  font-size: clamp(1.125rem, 2.7vh, 1.5rem);
+  line-height: 1.6;
+}
+
+.join {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: clamp(20px, 5.5vh, 52px);
+  padding: 16px clamp(24px, 12vw, 48px);
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+
+}
+#home .join { font-size: clamp(1.375rem, 2.9vh, 1.625rem); padding-block: clamp(14px, 2.2vh, 20px); }
+.join:hover { background: #D90F26; }
+.join:active { background: #BD0C20; }
+.join:disabled { background: #2A2A2A; color: #A6A6A6; cursor: default; }
+
+.socials { display: flex; gap: 12px; margin-top: clamp(12px, 3.5vh, 32px); }
+.socials:not(:has(a:not([hidden]))) { display: none; }
+.socials a { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; }
+.socials svg { width: 22px; height: 22px; fill: currentColor; }
+.socials a:hover { color: var(--green); }
+
+/* ---------- Lead form ---------- */
+#flow {
+  position: relative;
+  width: 100%;
+  max-width: 568px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 16px 24px 24px;
+  display: flex;
+  flex-direction: column;
+}
+#flow header { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; row-gap: clamp(8px, 2vh, 20px); }
+#flow header .logo { width: 132px; justify-self: center; }
+#back { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #000; color: #fff; cursor: pointer; }
+#back:hover { background: #222; }
+#back svg { width: 26px; height: 26px; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Progress: one small door per question. */
+#progress { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-end; gap: 10px; height: 32px; }
+#progress svg { width: 18px; height: 24px; fill: #4A4A4A; }
+#progress .passed { fill: var(--green); }
+#progress .here { width: 24px; height: 32px; fill: #fff; }
+
+#flow section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(8px, 2vh, 20px) 0;
+  text-align: center;
+}
+#flow h2 { font-size: clamp(1.625rem, min(8.2vw, 6.2vh), 3rem); line-height: 1.3; text-wrap: balance; }
+#flow h2:focus { outline: none; }
+
+.options, .fields { display: flex; flex-direction: column; margin-top: clamp(12px, 4vh, 40px); }
+.options { gap: clamp(8px, 1.5vh, 14px); }
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: clamp(56px, 8.6vh, 76px);
+  padding: 8px 20px;
+  border: 2px solid #333;
+  border-radius: 20px;
+  background: #121212;
+  color: #fff;
+  font: 400 clamp(1.0625rem, 2.2vh, 1.25rem)/1.45 "IBM Plex Sans Arabic", system-ui, sans-serif;
+  text-align: start;
+  cursor: pointer;
+
+}
+@media (hover: hover) { .option:hover { border-color: #8A8A8A; background: #1C1C1C; } }
+.option[aria-pressed="true"] { border-color: var(--green); background: #0C2B14; }
+.option strong, .option span { display: block; }
+.option strong { font-size: 1.1875rem; }
+
+/* Level and time: more bars, more of it. */
+.bars { flex: none; display: flex; align-items: flex-end; gap: 4px; height: 26px; }
+.bars b { width: 6px; height: 8px; border-radius: 2px; background: #3D3D3D; }
+.bars b:nth-child(2) { height: 14px; }
+.bars b:nth-child(3) { height: 20px; }
+.bars b:nth-child(4) { height: 26px; }
+.bars .on { background: #fff; }
+[aria-pressed="true"] .bars .on { background: #2FCB57; }
+
+.tick { flex: none; width: 28px; height: 28px; border: 2px solid #6A6A6A; border-radius: 50%; }
+.tick svg { display: block; width: 24px; height: 24px; fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+[aria-pressed="true"] .tick { background: #2FCB57; border-color: #2FCB57; }
+[aria-pressed="true"] .tick svg { opacity: 1; }
+
+/* Free community (green) and ClipHub Academy (red). */
+.option.free { --tone: var(--green); --chosen: #0C2B14; }
+.option.paid { --tone: var(--red); --chosen: #350910; }
+.option.free:hover, .option.paid:hover { border-color: var(--tone); }
+.option.free, .option.paid { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding-block: 16px; border-color: var(--tone); }
+.option.free span, .option.paid span { grid-column: 1 / -1; color: #CFCFCF; font-size: 1rem; }
+.option.free[aria-pressed="true"], .option.paid[aria-pressed="true"] { border-color: var(--tone); background: var(--chosen); box-shadow: 0 0 0 2px var(--tone); }
+.badge { padding: 3px 12px; border-radius: 999px; font-size: .9375rem; line-height: 1.6; white-space: nowrap; }
+.free .badge { background: var(--green); color: #000; }
+.paid .badge { background: #DC1026; color: #fff; }
+
+#flow .join { align-self: stretch; margin-top: 8px; }
+
+.fields label { text-align: start; font-size: 1.125rem; font-weight: 700; margin-bottom: 8px; }
+.fields input:not(.trap) {
+  width: 100%;
+  height: clamp(56px, 8.2vh, 68px);
+  padding: 0 20px;
+  border: 2px solid #6A6A6A;
+  border-radius: 20px;
+  background: #121212;
+  color: #fff;
+  font: 400 1.25rem "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+}
+.fields input::placeholder { color: #9A9A9A; }
+#phone { text-align: right; }
+.fields input:focus { outline: none; border-color: #fff; background: #1C1C1C; }
+.fields input.good { border-color: var(--green); }
+.fields input[aria-invalid="true"] { border-color: var(--red); }
+.error { min-height: 26px; color: #FF7083; font-size: 1rem; line-height: 1.6; text-align: start; }
+.send-error { min-height: 0; text-align: center; }
+.note { margin-top: 12px; color: #B4B4B4; font-size: .875rem; line-height: 1.6; }
+.trap { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* ---------- Thank-you screen ---------- */
+#flow.finished header { display: none; }
+#flow section[data-step="done"] { align-items: center; }
+#mark { width: clamp(64px, 14vh, 128px); }
+#mark svg { display: block; width: 100%; overflow: visible; fill: none; stroke: var(--green); stroke-width: 8; stroke-linejoin: miter; }
+#flow.finished h2 { margin-top: clamp(10px, 3.5vh, 36px); font-size: clamp(1.625rem, min(8.6vw, 8vh), 3.25rem); line-height: 1.3; }
+#flow.finished h2 span { display: block; }
+#done-text { margin-top: clamp(6px, 2vh, 18px); max-width: 21em; font-size: clamp(1.0625rem, 2.3vh, 1.25rem); line-height: 1.65; text-wrap: balance; }
+#done-phone { margin-top: 4px; font-size: clamp(1.25rem, 3.2vh, 1.75rem); font-weight: 700; line-height: 1.5; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(12px, 3.5vh, 32px); }
+.links:not(:has(a:not([hidden]))) { display: none; }
+#flow.finished .links .join { margin-top: 0; }
+.join.whatsapp { background: var(--green); color: #000; }
+.join.whatsapp:hover { background: #2FCB57; }
+#flow.finished .logo { width: clamp(110px, 18vh, 170px); margin-top: clamp(10px, 5vh, 48px); }
+
+@media (max-height: 600px) {
+  #flow { padding-block: 10px; }
+  #progress { height: 26px; gap: 7px; }
+  #progress svg { width: 14px; height: 18px; }
+  #progress .here { width: 20px; height: 26px; }
+}
+
+/* Sideways phones: options in two columns so the step still fits. */
+@media (max-height: 480px) and (min-width: 560px) {
+  #flow { max-width: 720px; padding-block: 8px; }
+  #flow header { grid-template-columns: 1fr auto 1fr; }
+  #back { grid-area: 1 / 1; }
+  #flow header .logo { grid-area: 1 / 2; }
+  #progress { grid-area: 1 / 3; justify-content: flex-end; }
+  .option { min-height: 52px; }
+  .fields input:not(.trap) { height: 50px; }
+  #flow:not(.finished) .join { padding-block: 10px; }
+  #flow section { padding: 8px 0; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; }
+  .options .join, .options .error { grid-column: 1 / -1; }
+  #flow.finished .logo { display: none; }
+  .fields { display: grid; grid-template: repeat(3, auto) / 1fr 1fr; grid-auto-flow: column; column-gap: 16px; margin-top: 4px; }
+  .fields .join { grid-area: 4 / 1 / 5 / 3; margin-top: 0; }
+  .fields .note { grid-area: 5 / 1 / 6 / 3; margin-top: 6px; }
+}
+
+:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+::selection { background: var(--green); color: #fff; }
+
+</style>
+<script src="gate.js" defer></script>
+<script src="form.js" defer></script>
+</head>
+<body>
+<main>
+<canvas id="gate" aria-hidden="true"></canvas>
+<div id="home">
+  <img class="logo" src="logo.webp" alt="ClipHub" width="800" height="248" fetchpriority="high">
+  <h1>بغيتي تعلم تدخل فلوس من Clipping؟</h1>
+  <p>أكبر مجتمع Clipping فالمغرب</p>
+  <button class="join" type="button" id="open">طلب دخول للمجتمع</button>
+  <div class="socials">
+    <a data-link="tiktok" aria-label="TikTok" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    <a data-link="instagram" aria-label="Instagram" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zm0 2.2A4.8 4.8 0 0 0 2.2 7v10A4.8 4.8 0 0 0 7 21.8h10a4.8 4.8 0 0 0 4.8-4.8V7A4.8 4.8 0 0 0 17 2.2zM12 5.8a6.2 6.2 0 1 1 0 12.4 6.2 6.2 0 0 1 0-12.4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm6.4-3.9a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9z"/></svg></a>
+    <a data-link="youtube" aria-label="YouTube" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a>
+  </div>
+</div>
+
+<form id="flow" novalidate hidden>
+  <header>
+    <button type="button" id="back" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <img class="logo" src="logo.webp" alt="ClipHub" width="800" height="248">
+    <div id="progress" role="progressbar" aria-label="التقدم" aria-valuemin="0" aria-valuemax="100"></div>
+  </header>
+
+  <section data-step="contact" hidden>
+    <h2 tabindex="-1">عرفنا بيك</h2>
+    <div class="fields">
+      <label for="name">الاسم</label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="name-error">
+      <p class="error" id="name-error" role="alert"></p>
+      <label for="phone">رقم الواتساب</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" dir="ltr" placeholder="06 12 34 56 78" aria-describedby="phone-error phone-note">
+      <p class="error" id="phone-error" role="alert"></p>
+      <input class="trap" name="ch_extra" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="join" type="submit">كمل</button>
+      <p class="note" id="phone-note">ملي كتصيفط الطلب، كتوافق نتواصلو معاك فواتساب على ClipHub.</p>
+    </div>
+  </section>
+
+  <section data-step="level" hidden>
+    <h2 tabindex="-1">فين واصل فـ Clipping؟</h2>
+    <div class="options">
+      <button type="button" class="option" data-key="level" data-value="new" aria-pressed="false"><span>جديد، باقي ما بديت</span><i class="bars" aria-hidden="true"><b class=on></b><b></b><b></b><b></b></i></button>
+      <button type="button" class="option" data-key="level" data-value="started" aria-pressed="false"><span>بديت، باقي ما وصلت +500$ فالشهر</span><i class="bars" aria-hidden="true"><b class=on></b><b class=on></b><b></b><b></b></i></button>
+      <button type="button" class="option" data-key="level" data-value="500" aria-pressed="false"><span>كندخل +500$ فالشهر</span><i class="bars" aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i></button>
+      <button type="button" class="option" data-key="level" data-value="2000" aria-pressed="false"><span>Pro، كندخل +2000$ فالشهر</span><i class="bars" aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b class=on></b></i></button>
+    </div>
+  </section>
+
+  <section data-step="blocker" hidden>
+    <h2 tabindex="-1">شنو أكبر مشكل عندك دابا؟</h2>
+    <div class="options">
+      <button type="button" class="option" data-key="blocker" data-value="begin" aria-pressed="false"><span>ما عرفتش منين نبدا</span><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i></button>
+      <button type="button" class="option" data-key="blocker" data-value="views" aria-pressed="false"><span>الفيديوهات ما كيجيبوش مشاهدات</span><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i></button>
+      <button type="button" class="option" data-key="blocker" data-value="money" aria-pressed="false"><span>كنجيب مشاهدات وما كندخلش فلوس</span><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i></button>
+      <button type="button" class="option" data-key="blocker" data-value="scale" aria-pressed="false"><span>بغيت نكبر المدخول ديالي</span><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i></button>
+    </div>
+  </section>
+
+  <section data-step="hours" hidden>
+    <h2 tabindex="-1">شحال تقدر تخدم فالنهار؟</h2>
+    <div class="options">
+      <button type="button" class="option" data-key="hours" data-value="lt1" aria-pressed="false"><span>أقل من ساعة</span><i class="bars" aria-hidden="true"><b class=on></b><b></b><b></b></i></button>
+      <button type="button" class="option" data-key="hours" data-value="1to3" aria-pressed="false"><span>من ساعة حتى 3 سوايع</span><i class="bars" aria-hidden="true"><b class=on></b><b class=on></b><b></b></i></button>
+      <button type="button" class="option" data-key="hours" data-value="gt3" aria-pressed="false"><span>كثر من 3 سوايع</span><i class="bars" aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b></i></button>
+    </div>
+  </section>
+
+  <section data-step="path" hidden>
+    <h2 tabindex="-1">كيفاش بغيتي تبدا؟</h2>
+    <div class="options">
+      <button type="button" class="option free" data-key="path" data-value="free" aria-pressed="false"><strong>المجموعة المجانية</strong><b class="badge">مجانية</b><span>ندخل ونتعلم مع الشباب</span></button>
+      <button type="button" class="option paid" data-key="path" data-value="academy" aria-pressed="false"><strong>ClipHub Academy</strong><b class="badge">1500 درهم</b><span>نتعلم بالمتابعة ونربح بزاف ديال الوقت</span></button>
+      <button class="join" type="submit" disabled>صيفط الطلب</button>
+      <p class="error send-error" role="alert"></p>
+    </div>
+  </section>
+
+  <section data-step="start" hidden>
+    <h2 tabindex="-1">إمتى بغيتي تبدا فالأكاديمية؟</h2>
+    <div class="options">
+      <button type="button" class="option" data-key="start" data-value="now" aria-pressed="false"><span>دابا، أنا واجد</span><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i></button>
+      <button type="button" class="option" data-key="start" data-value="month" aria-pressed="false"><span>هاد الشهر</span><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i></button>
+      <button type="button" class="option" data-key="start" data-value="info" aria-pressed="false"><span>بغيت غير نعرف التفاصيل</span><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i></button>
+      <button class="join" type="submit" disabled>صيفط الطلب</button>
+      <p class="error send-error" role="alert"></p>
+    </div>
+  </section>
+
+  <section data-step="where" hidden>
+    <h2 tabindex="-1">فين بغيتي تدخل؟</h2>
+    <div class="options">
+      <button type="button" class="option" data-key="where" data-value="discord" aria-pressed="false"><span>Discord</span><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i></button>
+      <button type="button" class="option" data-key="where" data-value="whatsapp" aria-pressed="false"><span>واتساب</span><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i></button>
+      <button type="button" class="option" data-key="where" data-value="both" aria-pressed="false"><span>بجوج</span><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i></button>
+      <button class="join" type="submit" disabled>صيفط الطلب</button>
+      <p class="error send-error" role="alert"></p>
+    </div>
+  </section>
+
+  <section data-step="done" hidden>
+    <div id="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 38.4H93.2L23.3 89.2 50 7 76.7 89.2 6.8 38.4H50.5"/></svg></div>
+    <h2 tabindex="-1"><span id="done-name"></span> <span>توصلنا بالطلب ديالك</span></h2>
+    <p id="done-text"></p>
+    <p id="done-phone" dir="ltr"></p>
+    <div class="links">
+      <a class="join" id="done-link" hidden></a>
+      <a class="join whatsapp" id="done-group" hidden>دخل لمجموعة واتساب</a>
+    </div>
+    <img class="logo" src="logo.webp" alt="ClipHub" width="800" height="248">
+  </section>
+</form>
+</main>
+</body>
+</html>
